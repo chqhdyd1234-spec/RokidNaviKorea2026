@@ -1,1 +1,16 @@
 
+
+{
+  "name": "rokid-navi-korea",
+  "version": "1.0.0",
+  "description": "Rokid Korean Navigation Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7"
+  }
+}
