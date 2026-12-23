@@ -7,7 +7,7 @@ document.getElementById('search').addEventListener('click', async () => {
     return;
   }
 
-  statusEl.textContent = '장소를 검색하고 있어요...';
+  statusEl.textContent = '장소를 검색하고 있습니다...';
 
   let results = document.getElementById('searchResults');
 
@@ -20,11 +20,14 @@ document.getElementById('search').addEventListener('click', async () => {
   results.innerHTML = '';
 
   try {
-    const url = 'https://rokid-navi-korea.onrender.com/api/search?query=' + encodeURIComponent(value);
+    const url =
+      'https://rokid-navi-korea.onrender.com/api/search?query=' +
+      encodeURIComponent(value);
+
     const response = await fetch(url);
     const data = await response.json();
 
-    if (!data.success || !data.places.length) {
+    if (!response.ok || !data.success || !data.places || !data.places.length) {
       statusEl.textContent = '검색 결과가 없습니다.';
       return;
     }
@@ -33,15 +36,21 @@ document.getElementById('search').addEventListener('click', async () => {
 
     data.places.forEach(place => {
       const item = document.createElement('button');
+
       item.type = 'button';
-      item.style.cssText = 'display:block;width:100%;padding:14px;margin:8px 0;text-align:left;border-radius:12px;background:#202b40;color:white;border:1px solid #52627c;font-size:16px;';
+      item.style.cssText =
+        'display:block;width:100%;padding:14px;margin:8px 0;' +
+        'text-align:left;border-radius:12px;background:#202b40;' +
+        'color:white;border:1px solid #52627c;font-size:16px;';
 
       const name = document.createElement('strong');
       name.textContent = place.name;
 
       const address = document.createElement('div');
-      address.textContent = place.roadAddress || place.address;
-      address.style.cssText = 'font-size:13px;margin-top:6px;color:#c5d2e5;';
+      address.textContent = place.roadAddress || place.address || '';
+
+      address.style.cssText =
+        'font-size:13px;margin-top:6px;color:#c5d2e5;';
 
       item.append(name, address);
 
@@ -50,6 +59,7 @@ document.getElementById('search').addEventListener('click', async () => {
           '목적지 선택: ' + place.name +
           ' (위도 ' + place.latitude +
           ', 경도 ' + place.longitude + ')';
+
         document.getElementById('destination').value = place.name;
       });
 
@@ -60,4 +70,3 @@ document.getElementById('search').addEventListener('click', async () => {
     statusEl.textContent = '검색 연결 오류: ' + error.message;
   }
 });
-
